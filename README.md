@@ -34,6 +34,7 @@
 <pre>
 <b>~/projects</b><!--P-->
 ├── own/
+│   ├── <a href="https://github.com/RichardSpinola/ProjetoFinalPoo">ProjetoFinalPoo</a>
 │   └── <a href="https://github.com/RichardSpinola/simulador-carrinho-compras-java">simulador-carrinho-compras-java</a>
 ├── college/
 │   ├── <a href="https://github.com/RichardSpinola/ProjetoFinalFrontEnd">ProjetoFinalFrontEnd</a>
@@ -48,9 +49,9 @@
 <pre>
 <b>$ top-languages</b><!--L-->
 (written by me)
-Java       <b>████████████████</b>░░░░░░░░  65.8%
-HTML       <b>██████</b>░░░░░░░░░░░░░░░░░░  26.6%
-CSS        <b>██</b>░░░░░░░░░░░░░░░░░░░░░░   7.5%
+Java       <b>█████████████████</b>░░░░░░░  70.4%
+HTML       <b>██████</b>░░░░░░░░░░░░░░░░░░  23.1%
+CSS        <b>██</b>░░░░░░░░░░░░░░░░░░░░░░   6.5%
 (ai-assisted)
 TypeScript <b>███████████████████</b>░░░░░  77.1%
 CSS        <b>███</b>░░░░░░░░░░░░░░░░░░░░░  10.9%
@@ -60,10 +61,10 @@ Shell      <b></b>░░░░░░░░░░░░░░░░░░░░�
 other      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.3%<!--/L-->
 ────────────────────────────────────────────────────
 <b>$ git contributions</b><!--A-->
-290 contributions · last 24 weeks
+294 contributions · last 24 weeks
     Jun   Jul     Aug       Sep     Oct     Nov
       · · · · · · · · · · · · · · ░ · · · ▒ ░ · · ░ ·
-Mon · · · · · · · · · · · · · · ░ · · · · · ░ · · ·
+Mon   · · · · · · · · · · · · · ░ · · · · · ░ · · · ░
     · · · ▒ · · · · ░ · · · · · · · · ░ · · · █ · ·
 Wed · · · · · · · · · · · · · · ░ · · ░ · · · ░ · ░
     · · · ░ · · · · · ░ · · · · · · · ░ · ░ ░ ░ · ·
