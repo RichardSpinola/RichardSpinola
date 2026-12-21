@@ -8,7 +8,7 @@ repos written by me vs. "ai-assisted" ones.
 
 Settings live in .github/profile.json:
   layout    "grid"   = boxes in two columns (projects | languages)
-            "column" = one column, sections split by the "▸ ..." bars
+            "column" = one box under the top, sections split by the "▸ ..." bars
   orgs      organizations listed under the projects
   building  the "currently building" line
 Usage: python update_readme.py <github-user> [README.md]
@@ -180,7 +180,8 @@ def grid(proj, langs, orgs, building):
 
 
 def column(proj, langs, orgs, building):
-    width = 72
+    # one cell across the whole table, under the picture and the neofetch box
+    width = 98
     parts = [bar("projects", width), "", "<b>~/projects</b>" + proj]
     if orgs:
         parts += [""] + orgs
@@ -188,7 +189,16 @@ def column(proj, langs, orgs, building):
     if building:
         parts += ["", bar("currently building", width), "", html.escape(building)]
     parts += ["", bar("", width)]
-    return "</table>\n\n<pre>\n" + "\n".join(parts) + "\n</pre>"
+    # an empty <b></b> instead of a blank line: a blank line would end the table
+    body = "\n".join(p if p else "<b></b>" for p in parts)
+    return f"""  <tr>
+    <td colspan="2">
+<pre>
+{body}
+</pre>
+    </td>
+  </tr>
+</table>"""
 
 
 def layout_block(config, proj, langs):
