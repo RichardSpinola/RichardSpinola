@@ -6,7 +6,7 @@ the markers stay as they are. Repos are grouped by topic: "ai-assisted"; any
 other repo is "own". Archived repos are left out. Language bars are split:
 repos written by me vs. "ai-assisted" ones.
 
-Settings live in .github/readme.json:
+Settings live in .github/profile.json:
   layout    "grid"   = boxes in two columns (projects | languages)
             "column" = one column, sections split by the "▸ ..." bars
   orgs      organizations listed under the projects
@@ -23,7 +23,7 @@ import urllib.request
 
 USER = sys.argv[1]
 PATH = sys.argv[2] if len(sys.argv) > 2 else "README.md"
-CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "readme.json")
+CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "profile.json")
 BAR_WIDTH = 24
 AI_TOPIC = "ai-assisted"
 GROUPS = ["own", AI_TOPIC]
