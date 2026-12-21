@@ -34,15 +34,10 @@
 <pre>
 <b>~/projects</b><!--P-->
 ├── own/
-│   ├── <a href="https://github.com/RichardSpinola/kernwood-cores">kernwood-cores</a>
-│   ├── <a href="https://github.com/RichardSpinola/ProjetoFinalPoo">ProjetoFinalPoo</a>
-│   └── <a href="https://github.com/RichardSpinola/simulador-carrinho-compras-java">simulador-carrinho-compras-java</a>
+│   └── <a href="https://github.com/RichardSpinola/kernwood-cores">kernwood-cores</a>
 ├── college/
-│   ├── <a href="https://github.com/RichardSpinola/ProjetoFinalFrontEnd">ProjetoFinalFrontEnd</a>
-│   ├── <a href="https://github.com/RichardSpinola/ProjetoFinalSO">ProjetoFinalSO</a>
 │   └── <a href="https://github.com/RichardSpinola/Faculdade">Faculdade</a>
 └── ai-assisted/
-    ├── <a href="https://github.com/RichardSpinola/berthline">berthline</a>
     └── <a href="https://github.com/RichardSpinola/OpenStudyHub">OpenStudyHub</a><!--/P-->
 </pre>
     </td>
@@ -50,28 +45,28 @@
 <pre>
 <b>$ top-languages</b><!--L-->
 (written by me)
-Java       <b>████████████████████</b>░░░░  83.3%
-HTML       <b>███</b>░░░░░░░░░░░░░░░░░░░░░  12.8%
-CSS        <b>█</b>░░░░░░░░░░░░░░░░░░░░░░░   3.6%
-Standard ML<b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.3%
+Java       <b>████████████████████</b>░░░░  84.3%
+HTML       <b>███</b>░░░░░░░░░░░░░░░░░░░░░  11.9%
+CSS        <b>█</b>░░░░░░░░░░░░░░░░░░░░░░░   3.3%
+Standard ML<b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.5%
 (ai-assisted)
-TypeScript <b>███████████████████</b>░░░░░  77.1%
-CSS        <b>███</b>░░░░░░░░░░░░░░░░░░░░░  10.9%
-Python     <b>█</b>░░░░░░░░░░░░░░░░░░░░░░░   6.1%
-JavaScript <b>█</b>░░░░░░░░░░░░░░░░░░░░░░░   5.3%
-Shell      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.3%
-other      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.3%<!--/L-->
+TypeScript <b>█████████████████████</b>░░░  86.7%
+CSS        <b>███</b>░░░░░░░░░░░░░░░░░░░░░  12.2%
+Shell      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.4%
+JavaScript <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.4%
+Python     <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.3%
+other      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.1%<!--/L-->
 ────────────────────────────────────────────────────
 <b>$ git contributions</b><!--A-->
-360 contributions · last 24 weeks
+323 contributions · last 24 weeks
     Jul     Aug       Sep     Oct     Nov       Dec
-      · · · · · · · · · · · ░ · · · ▒ ░ · · ░ · · · ·
-Mon · · · · · · · · · · · ░ · · · · · ▒ · · · ░ · ·
-    ▒ · · · · ░ · · · · · · · · ░ · · · █ · · · ░ ·
-Wed · · · · · · · · · · · ░ · · ░ · · · ░ · ░ · · ·
-    ░ · · · · · ░ · · · · · · · ░ · ░ ░ ░ ░ · ░ · ·
-Fri · · · · ░ · · · · · · · · · ░ · · ▓ · · ░ · · ░
-    · · · · · · · · · · · ░ · · ░ ░ ░ ░ · ░ · · · ·
+      · · · · · · · · · · · ░ · · · █ ▓ · · ░ · · · ·
+Mon   · · · · · · · · · · ░ · · · · · █ · · · ▓ · · ▒
+    █ · · · · ░ · · · · · · · · ▒ · · · █ · · · ▓ ·
+Wed · · · · · · · · · · · ░ · · ▒ · · · ▓ · █ · · ·
+    ░ · · · · · ░ · · · · · · · ▒ · ░ █ ░ ░ · ░ · ·
+Fri · · · · ░ · · · · · · · · · ░ · · █ · · ░ · · ▓
+    · · · · · · · · · · · ░ · · ▒ ▒ ░ █ · ░ · · · ·
     less · ░ ▒ ▓ █ more<!--/A-->
 </pre>
     </td>
