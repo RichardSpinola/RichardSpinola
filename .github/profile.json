@@ -1,11 +1,12 @@
 {
   "layout": "column",
-  "orgs": [
-    {
-      "name": "team-yoseware",
-      "url": "https://github.com/team-yoseware",
-      "desc": "dev collective + webring"
-    }
-  ],
-  "building": "kernwood - a lightweight, modular ide (private for now)"
+  "hide": ["BellaOS-Project"],
+  "short": {
+    "Faculdade": "ads coursework at ucsal",
+    "kernwood-cores": "language cores for kernwood",
+    "OpenStudyHub": "self-hosted academic hub"
+  },
+  "building": [
+    {"repo": "kernwood", "text": "a lightweight, modular ide (private for now)"}
+  ]
 }
