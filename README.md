@@ -23,6 +23,7 @@
 </pre>
     </td>
   </tr>
+<!--LAYOUT-->
   <tr>
     <td>
 <pre>
@@ -38,7 +39,7 @@
   <tr>
     <td valign="top">
 <pre>
-<b>~/projects</b><!--P-->
+<b>~/projects</b>
 ├── own/
 │   └── <a href="https://github.com/RichardSpinola/Faculdade">Faculdade</a>
 │       ads coursework at ucsal
@@ -46,7 +47,7 @@
     ├── <a href="https://github.com/RichardSpinola/kernwood-cores">kernwood-cores</a>
     │   language cores for kernwood
     └── <a href="https://github.com/RichardSpinola/OpenStudyHub">OpenStudyHub</a>
-        self-hosted academic hub<!--/P-->
+        self-hosted academic hub
 <b></b>
 <b>~/orgs</b>
 └── <a href="https://github.com/team-yoseware">team-yoseware</a>
@@ -55,7 +56,7 @@
     </td>
     <td valign="top">
 <pre>
-<b>$ top-languages</b><!--L-->
+<b>$ top-languages</b>
 (written by me)
 Java       <b>████████████████████</b>░░░░  84.7%
 HTML       <b>███</b>░░░░░░░░░░░░░░░░░░░░░  11.9%
@@ -66,7 +67,7 @@ CSS        <b>███</b>░░░░░░░░░░░░░░░░░�
 Shell      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.4%
 JavaScript <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.4%
 Python     <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.3%
-other      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.1%<!--/L-->
+other      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.1%
 </pre>
     </td>
   </tr>
@@ -92,5 +93,6 @@ kernwood - a lightweight, modular ide (private for now)
     </td>
   </tr>
 </table>
+<!--/LAYOUT-->
 
 <!-- email: <a href="mailto:SEU-EMAIL-AQUI">email</a> -->

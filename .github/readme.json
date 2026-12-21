@@ -1,0 +1,11 @@
+{
+  "layout": "grid",
+  "orgs": [
+    {
+      "name": "team-yoseware",
+      "url": "https://github.com/team-yoseware",
+      "desc": "dev collective + webring"
+    }
+  ],
+  "building": "kernwood - a lightweight, modular ide (private for now)"
+}
