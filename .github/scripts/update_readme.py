@@ -8,7 +8,7 @@ repos written by me vs. "ai-assisted" ones.
 
 Settings live in .github/profile.json:
   layout    "grid"   = boxes in two columns (projects | languages)
-            "column" = one box under the top, sections split by the "▸ ..." bars
+            "column" = one box under the top, with sections that open on click
   orgs      organizations listed under the projects
   building  the "currently building" line
 Usage: python update_readme.py <github-user> [README.md]
@@ -179,22 +179,36 @@ def grid(proj, langs, orgs, building):
     return rows
 
 
-def column(proj, langs, orgs, building):
-    # one cell across the whole table, under the picture and the neofetch box
-    width = 98
-    parts = [bar("projects", width), "", "<b>~/projects</b>" + proj]
-    if orgs:
-        parts += [""] + orgs
-    parts += ["", bar("languages", width), "", "<b>$ top-languages</b>" + langs]
-    if building:
-        parts += ["", bar("currently building", width), "", html.escape(building)]
-    parts += ["", bar("", width)]
-    # an empty <b></b> instead of a blank line: a blank line would end the table
-    body = "\n".join(p if p else "<b></b>" for p in parts)
-    return f"""  <tr>
-    <td colspan="2">
+def section(title, lines, width):
+    # a section that opens and closes on click; it starts closed
+    head = f"{title} {'─' * (width - len(title) - 1)}"
+    body = "\n".join(line if line else "<b></b>" for line in lines)
+    return f"""<details>
+<summary><b><samp>{head}</samp></b></summary>
 <pre>
 {body}
+</pre>
+</details>"""
+
+
+def column(proj, langs, orgs, building):
+    # one cell across the whole table, under the picture and the neofetch box
+    width = 96
+    project_lines = ["<b>~/projects</b>" + proj]
+    if orgs:
+        project_lines += [""] + orgs
+    sections = [
+        section("projects", project_lines, width),
+        section("languages", ["<b>$ top-languages</b>" + langs], width),
+    ]
+    if building:
+        sections.append(section("currently building", [html.escape(building)], width))
+    body = "\n".join(sections)
+    return f"""  <tr>
+    <td colspan="2">
+{body}
+<pre>
+{bar("", width + 2)}
 </pre>
     </td>
   </tr>

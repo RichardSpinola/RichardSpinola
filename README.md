@@ -26,9 +26,9 @@
 <!--LAYOUT-->
   <tr>
     <td colspan="2">
+<details>
+<summary><b><samp>projects ───────────────────────────────────────────────────────────────────────────────────────</samp></b></summary>
 <pre>
-<b>▸ projects ───────────────────────────────────────────────────────────────────────────────────────</b>
-<b></b>
 <b>~/projects</b>
 ├── own/
 │   └── <a href="https://github.com/RichardSpinola/Faculdade">Faculdade</a>
@@ -42,9 +42,11 @@
 <b>~/orgs</b>
 └── <a href="https://github.com/team-yoseware">team-yoseware</a>
     dev collective + webring
-<b></b>
-<b>▸ languages ──────────────────────────────────────────────────────────────────────────────────────</b>
-<b></b>
+</pre>
+</details>
+<details>
+<summary><b><samp>languages ──────────────────────────────────────────────────────────────────────────────────────</samp></b></summary>
+<pre>
 <b>$ top-languages</b>
 (written by me)
 Java       <b>████████████████████</b>░░░░  82.5%
@@ -58,11 +60,15 @@ Shell      <b></b>░░░░░░░░░░░░░░░░░░░░�
 JavaScript <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.4%
 Python     <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.3%
 other      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.1%
-<b></b>
-<b>▸ currently building ─────────────────────────────────────────────────────────────────────────────</b>
-<b></b>
+</pre>
+</details>
+<details>
+<summary><b><samp>currently building ─────────────────────────────────────────────────────────────────────────────</samp></b></summary>
+<pre>
 kernwood - a lightweight, modular ide (private for now)
-<b></b>
+</pre>
+</details>
+<pre>
 <b>──────────────────────────────────────────────────────────────────────────────────────────────────</b>
 </pre>
     </td>
