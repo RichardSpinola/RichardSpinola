@@ -3,7 +3,7 @@
 Reads public data only (GitHub REST API + the public contributions page) and
 rewrites the text between the <!--L-->, <!--A--> and <!--P--> markers
 (languages, activity, project tree with the newest repos per group). Repos are grouped by topic: "ai-assisted" and
-"college"; any other repo is "own". Language bars are split: repos written by me vs. "ai-assisted" ones.
+"college"; any other repo is "own". Archived repos are left out. Language bars are split: repos written by me vs. "ai-assisted" ones.
 (markers sit mid-line so they never start a line inside the <pre> blocks).
 Usage: python update_readme.py <github-user> [README.md]
 """
@@ -31,7 +31,7 @@ TOP_LANGS = 5
 
 def repos():
     data = json.loads(get(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner"))
-    return [r for r in data if not r["fork"] and r["name"].lower() != USER.lower()]
+    return [r for r in data if not r["fork"] and not r["archived"] and r["name"].lower() != USER.lower()]
 
 
 def get(url):
