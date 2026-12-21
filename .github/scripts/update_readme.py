@@ -2,8 +2,8 @@
 
 Reads public data only (GitHub REST API + the public contributions page) and
 rewrites the text between the <!--L-->, <!--A--> and <!--P--> markers
-(languages, activity, project tree with the newest repos per group). Repos are grouped by topic: "ai-assisted" and
-"college"; any other repo is "own". Archived repos are left out. Language bars are split: repos written by me vs. "ai-assisted" ones.
+(languages, activity, project tree with the newest repos per group). Repos are grouped by topic: "ai-assisted"; any
+other repo is "own". Archived repos are left out. Language bars are split: repos written by me vs. "ai-assisted" ones.
 (markers sit mid-line so they never start a line inside the <pre> blocks).
 Usage: python update_readme.py <github-user> [README.md]
 """
@@ -22,7 +22,7 @@ BAR_WIDTH = 24
 WEEKS = 24
 LEVELS = "·░▒▓█"
 AI_TOPIC = "ai-assisted"
-GROUPS = ["own", "college", AI_TOPIC]
+GROUPS = ["own", AI_TOPIC]
 DESC_WIDTH = 32
 DESC_LINES = 0  # description lines under each repo; 0 hides them
 MAX_REPOS = 5  # newest repos shown per topic group
