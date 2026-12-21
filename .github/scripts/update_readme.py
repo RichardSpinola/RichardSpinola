@@ -180,7 +180,7 @@ def grid(proj, langs, orgs, building):
 
 
 def column(proj, langs, orgs, building):
-    width = 86
+    width = 72
     parts = [bar("projects", width), "", "<b>~/projects</b>" + proj]
     if orgs:
         parts += [""] + orgs
