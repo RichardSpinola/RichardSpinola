@@ -73,6 +73,20 @@ other      <b></b>░░░░░░░░░░░░░░░░░░░░�
   <tr>
     <td colspan="2">
 <pre>
+<b>▸ currently building ─────────────────────────────────────────────────────────────────────────────</b>
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+<pre>
+kernwood - a lightweight, modular ide (private for now)
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+<pre>
 <b>──────────────────────────────────────────────────────────────────────────────────────────────────</b>
 </pre>
     </td>
