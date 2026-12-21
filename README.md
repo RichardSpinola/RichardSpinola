@@ -34,8 +34,7 @@
 <pre>
 <b>~/projects</b><!--P-->
 ├── own/
-│   └── <a href="https://github.com/RichardSpinola/kernwood-cores">kernwood-cores</a>
-├── college/
+│   ├── <a href="https://github.com/RichardSpinola/kernwood-cores">kernwood-cores</a>
 │   └── <a href="https://github.com/RichardSpinola/Faculdade">Faculdade</a>
 └── ai-assisted/
     └── <a href="https://github.com/RichardSpinola/OpenStudyHub">OpenStudyHub</a><!--/P-->
@@ -58,7 +57,7 @@ Python     <b></b>░░░░░░░░░░░░░░░░░░░░�
 other      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.1%<!--/L-->
 ────────────────────────────────────────────────────
 <b>$ git contributions</b><!--A-->
-323 contributions · last 24 weeks
+324 contributions · last 24 weeks
     Jul     Aug       Sep     Oct     Nov       Dec
       · · · · · · · · · · · ░ · · · █ ▓ · · ░ · · · ·
 Mon   · · · · · · · · · · ░ · · · · · █ · · · ▓ · · ▒
