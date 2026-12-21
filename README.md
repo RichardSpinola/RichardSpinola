@@ -77,5 +77,3 @@ kernwood - a lightweight, modular ide (private for now)
   </tr>
 </table>
 <!--/LAYOUT-->
-
-<!-- email: <a href="mailto:SEU-EMAIL-AQUI">email</a> -->
