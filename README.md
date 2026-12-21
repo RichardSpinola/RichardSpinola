@@ -23,21 +23,11 @@
 </pre>
     </td>
   </tr>
-  <tr>
-    <td>
+</table>
+
 <pre>
-<b>▸ projects ──────────────────────────</b>
-</pre>
-    </td>
-    <td>
-<pre>
-<b>▸ languages ────────────────────────────────────────────</b>
-</pre>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-<pre>
+<b>▸ projects ───────────────────────────────────────────────────────────────────────────</b>
+
 <b>~/projects</b><!--P-->
 ├── own/
 │   └── <a href="https://github.com/RichardSpinola/Faculdade">Faculdade</a>
@@ -47,14 +37,13 @@
     │   language cores for kernwood
     └── <a href="https://github.com/RichardSpinola/OpenStudyHub">OpenStudyHub</a>
         self-hosted academic hub<!--/P-->
-<b></b>
+
 <b>~/orgs</b>
 └── <a href="https://github.com/team-yoseware">team-yoseware</a>
     dev collective + webring
-</pre>
-    </td>
-    <td valign="top">
-<pre>
+
+<b>▸ languages ──────────────────────────────────────────────────────────────────────────</b>
+
 <b>$ top-languages</b><!--L-->
 (written by me)
 Java       <b>████████████████████</b>░░░░  84.7%
@@ -67,30 +56,12 @@ Shell      <b></b>░░░░░░░░░░░░░░░░░░░░�
 JavaScript <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.4%
 Python     <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.3%
 other      <b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.1%<!--/L-->
-</pre>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2">
-<pre>
-<b>▸ currently building ─────────────────────────────────────────────────────────────────────────────</b>
-</pre>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2">
-<pre>
+
+<b>▸ currently building ─────────────────────────────────────────────────────────────────</b>
+
 kernwood - a lightweight, modular ide (private for now)
+
+<b>──────────────────────────────────────────────────────────────────────────────────────</b>
 </pre>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2">
-<pre>
-<b>──────────────────────────────────────────────────────────────────────────────────────────────────</b>
-</pre>
-    </td>
-  </tr>
-</table>
 
 <!-- email: <a href="mailto:SEU-EMAIL-AQUI">email</a> -->
