@@ -27,7 +27,7 @@
   <tr>
     <td colspan="2">
 <details>
-<summary><b><samp>projects ───────────────────────────────────────────────────────────────────────────────────────</samp></b></summary>
+<summary><b><samp>projects · 3 repos, 1 org ──────────────────────────────────────────────────────────────────────────────</samp></b></summary>
 <pre>
 <b>~/projects</b>
 ├── own/
@@ -45,7 +45,7 @@
 </pre>
 </details>
 <details>
-<summary><b><samp>languages ──────────────────────────────────────────────────────────────────────────────────────</samp></b></summary>
+<summary><b><samp>languages · java, html, css ────────────────────────────────────────────────────────────────────────────</samp></b></summary>
 <pre>
 <b>$ top-languages</b>
 (written by me)
@@ -63,14 +63,12 @@ other      <b></b>░░░░░░░░░░░░░░░░░░░░�
 </pre>
 </details>
 <details>
-<summary><b><samp>currently building ─────────────────────────────────────────────────────────────────────────────</samp></b></summary>
+<summary><b><samp>currently building · kernwood ──────────────────────────────────────────────────────────────────────────</samp></b></summary>
 <pre>
 kernwood - a lightweight, modular ide (private for now)
 </pre>
 </details>
-<pre>
-<b>──────────────────────────────────────────────────────────────────────────────────────────────────</b>
-</pre>
+<samp>&nbsp;&nbsp;─────────────────────────────────────────────────────────────────────────────── last updated: 20/12/2026</samp>
     </td>
   </tr>
 </table>
