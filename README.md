@@ -34,9 +34,9 @@
 <pre>
 <b>~/projects</b><!--P-->
 ├── own/
-│   ├── <a href="https://github.com/RichardSpinola/kernwood-cores">kernwood-cores</a>
 │   └── <a href="https://github.com/RichardSpinola/Faculdade">Faculdade</a>
 └── ai-assisted/
+    ├── <a href="https://github.com/RichardSpinola/kernwood-cores">kernwood-cores</a>
     └── <a href="https://github.com/RichardSpinola/OpenStudyHub">OpenStudyHub</a><!--/P-->
 </pre>
     </td>
@@ -44,10 +44,9 @@
 <pre>
 <b>$ top-languages</b><!--L-->
 (written by me)
-Java       <b>████████████████████</b>░░░░  84.3%
+Java       <b>████████████████████</b>░░░░  84.7%
 HTML       <b>███</b>░░░░░░░░░░░░░░░░░░░░░  11.9%
-CSS        <b>█</b>░░░░░░░░░░░░░░░░░░░░░░░   3.3%
-Standard ML<b></b>░░░░░░░░░░░░░░░░░░░░░░░░   0.5%
+CSS        <b>█</b>░░░░░░░░░░░░░░░░░░░░░░░   3.4%
 (ai-assisted)
 TypeScript <b>█████████████████████</b>░░░  86.7%
 CSS        <b>███</b>░░░░░░░░░░░░░░░░░░░░░  12.2%
