@@ -41,7 +41,7 @@
 <b></b>
 <b>~/orgs</b>
 └── <a href="https://github.com/team-yoseware">team-yoseware</a>
-    dev collective + webring
+    Independent dev collective and webring by Brazilian software students.
 </pre>
 </details>
 <details>
@@ -68,6 +68,10 @@ other      <b></b>░░░░░░░░░░░░░░░░░░░░�
 kernwood - a lightweight, modular ide (private for now)
 </pre>
 </details>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
 <samp>&nbsp;&nbsp;─────────────────────────────────────────────────────────────────────────────── last updated: 20/12/2026</samp>
     </td>
   </tr>
