@@ -1,13 +1,12 @@
-"""Refresh the language bars and the contribution heatmap in README.md.
+"""Refresh the language bars and the project tree in README.md.
 
-Reads public data only (GitHub REST API + the public contributions page) and
-rewrites the text between the <!--L-->, <!--A--> and <!--P--> markers
-(languages, activity, project tree with the newest repos per group). Repos are grouped by topic: "ai-assisted"; any
+Reads public data only (GitHub REST API) and rewrites the text between the
+<!--L--> and <!--P--> markers (languages, project tree with the newest repos
+per group and a short description under each). Repos are grouped by topic: "ai-assisted"; any
 other repo is "own". Archived repos are left out. Language bars are split: repos written by me vs. "ai-assisted" ones.
 (markers sit mid-line so they never start a line inside the <pre> blocks).
 Usage: python update_readme.py <github-user> [README.md]
 """
-import datetime
 import html
 import json
 import os
@@ -19,12 +18,10 @@ import urllib.request
 USER = sys.argv[1]
 PATH = sys.argv[2] if len(sys.argv) > 2 else "README.md"
 BAR_WIDTH = 24
-WEEKS = 24
-LEVELS = "·░▒▓█"
 AI_TOPIC = "ai-assisted"
 GROUPS = ["own", AI_TOPIC]
-DESC_WIDTH = 32
-DESC_LINES = 0  # description lines under each repo; 0 hides them
+DESC_WIDTH = 30
+DESC_LINES = 2  # description lines under each repo; 0 hides them
 MAX_REPOS = 5  # newest repos shown per topic group
 TOP_LANGS = 5
 
@@ -72,33 +69,6 @@ def languages():
     return "\n" + "\n".join(lines)
 
 
-def activity():
-    page = get(f"https://github.com/users/{USER}/contributions")
-    cells = sorted(set(re.findall(r'data-date="([\d-]+)"[^>]*data-level="(\d)"', page)))[-WEEKS * 7:]
-    counts = {}
-    for m in re.finditer(r'data-date="([\d-]+)"[^>]*>.*?</td>\s*<tool-tip[^>]*>(\d+|No) contributions?', page, re.S):
-        counts[m.group(1)] = 0 if m.group(2) == "No" else int(m.group(2))
-    pad = (datetime.date.fromisoformat(cells[0][0]).weekday() + 1) % 7
-    cols = (len(cells) + pad + 6) // 7
-    grid = [[" "] * cols for _ in range(7)]
-    for i, (_, level) in enumerate(cells):
-        c, r = divmod(i + pad, 7)
-        grid[r][c] = LEVELS[int(level)]
-    header = [" "] * (cols * 2)
-    for c in range(cols):
-        idx = max(c * 7 - pad, 0)
-        day = datetime.date.fromisoformat(cells[idx][0])
-        if (c == 0 or day.day <= 7) and header[max(c * 2 - 1, 0)] == " " and c * 2 + 3 <= len(header):
-            header[c * 2:c * 2 + 3] = list(day.strftime("%b"))
-    labels = ["   ", "Mon", "   ", "Wed", "   ", "Fri", "   "]
-    total = sum(counts.get(d, 0) for d, _ in cells)
-    rows = [f"{total} contributions · last {WEEKS} weeks",
-            "    " + "".join(header).rstrip()]
-    rows += [labels[r] + " " + " ".join(grid[r]).rstrip() for r in range(7)]
-    rows += ["    less " + " ".join(LEVELS) + " more"]
-    return "\n" + "\n".join(rows)
-
-
 def projects():
     groups = {g: [] for g in GROUPS}
     for repo in sorted(repos(), key=lambda r: r["created_at"], reverse=True):
@@ -132,6 +102,5 @@ def replace(text, tag, body):
 
 text = open(PATH, encoding="utf-8").read()
 text = replace(text, "L", languages())
-text = replace(text, "A", activity())
 text = replace(text, "P", projects())
 open(PATH, "w", encoding="utf-8").write(text)
