@@ -8,7 +8,8 @@ repos written by me vs. "ai-assisted" ones.
 
 Settings live in .github/profile.json:
   layout    "grid"   = boxes in two columns (projects | languages)
-            "column" = one box under the top, with sections that open on click
+            "column" = one box under the top, with sections that open on click,
+                       a short preview on each and a "last updated" footer
   orgs      organizations listed under the projects
   building  the "currently building" line
 Usage: python update_readme.py <github-user> [README.md]
@@ -20,6 +21,9 @@ import re
 import sys
 import textwrap
 import urllib.request
+from datetime import datetime
+from functools import lru_cache
+from zoneinfo import ZoneInfo
 
 USER = sys.argv[1]
 PATH = sys.argv[2] if len(sys.argv) > 2 else "README.md"
@@ -36,6 +40,9 @@ SHORT = {  # short line under a repo; repos not listed use their GitHub descript
 }
 MAX_REPOS = 5  # newest repos shown per topic group
 TOP_LANGS = 5
+COLUMN_WIDTH = 104  # characters in each section line of the column layout
+PREVIEW_LANGS = 3  # languages named in the closed "languages" section
+TIMEZONE = "America/Sao_Paulo"  # for the "last updated" date
 
 
 def repos():
@@ -43,6 +50,7 @@ def repos():
     return [r for r in data if not r["fork"] and not r["archived"] and r["name"].lower() != USER.lower()]
 
 
+@lru_cache(maxsize=None)
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "readme-updater"})
     token = os.environ.get("GITHUB_TOKEN")
@@ -52,15 +60,19 @@ def get(url):
         return r.read().decode()
 
 
-def bars(selected, top):
+def ranked_langs(selected):
     totals = {}
     for repo in selected:
         for lang, n in json.loads(get(repo["languages_url"])).items():
             totals[lang] = totals.get(lang, 0) + n
-    total = sum(totals.values())
+    return sorted(totals.items(), key=lambda x: -x[1])
+
+
+def bars(selected, top):
+    ranked = ranked_langs(selected)
+    total = sum(n for _, n in ranked)
     if not total:
         return ["(none yet)"]
-    ranked = sorted(totals.items(), key=lambda x: -x[1])
     rows = ranked[:top]
     rest = sum(n for _, n in ranked[top:])
     if rest:
@@ -73,21 +85,30 @@ def bars(selected, top):
     return lines
 
 
-def languages():
+def split_repos():
     all_repos = repos()
     mine = [r for r in all_repos if AI_TOPIC not in r["topics"]]
     ai = [r for r in all_repos if AI_TOPIC in r["topics"]]
+    return mine, ai
+
+
+def languages():
+    mine, ai = split_repos()
     lines = ["(written by me)"] + bars(mine, TOP_LANGS) + [f"({AI_TOPIC})"] + bars(ai, TOP_LANGS)
     return "\n" + "\n".join(lines)
 
 
-def projects():
+def grouped():
     groups = {g: [] for g in GROUPS}
     for repo in sorted(repos(), key=lambda r: r["created_at"], reverse=True):
         group = next((g for g in GROUPS[1:] if g in repo["topics"]), "own")
         if len(groups[group]) < MAX_REPOS:
             groups[group].append(repo)
-    groups = {g: rs for g, rs in groups.items() if rs}
+    return {g: rs for g, rs in groups.items() if rs}
+
+
+def projects():
+    groups = grouped()
     lines = []
     for gi, (group, rs) in enumerate(groups.items()):
         last_group = gi == len(groups) - 1
@@ -179,9 +200,35 @@ def grid(proj, langs, orgs, building):
     return rows
 
 
-def section(title, lines, width):
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def previews(config):
+    # short text after each section title, taken from the same data the sections show
+    repo_count = sum(len(rs) for rs in grouped().values())
+    parts = [plural(repo_count, "repo")]
+    if config.get("orgs"):
+        parts.append(plural(len(config["orgs"]), "org"))
+    mine, _ = split_repos()
+    langs = [name.lower() for name, _ in ranked_langs(mine)[:PREVIEW_LANGS]]
+    building = config.get("building", "").split(" - ")[0].strip()
+    return {
+        "projects": ", ".join(parts),
+        "languages": ", ".join(langs),
+        "currently building": building,
+    }
+
+
+def rule(text, width, fill_left=False):
+    # a line of exactly `width` characters: the text, then dashes (or dashes, then the text)
+    dashes = "─" * max(width - len(text) - 1, 3)
+    return f"{dashes} {text}" if fill_left else f"{text} {dashes}"
+
+
+def section(title, preview, lines, width):
     # a section that opens and closes on click; it starts closed
-    head = f"{title} {'─' * (width - len(title) - 1)}"
+    head = html.escape(rule(f"{title} · {preview}" if preview else title, width))
     body = "\n".join(line if line else "<b></b>" for line in lines)
     return f"""<details>
 <summary><b><samp>{head}</samp></b></summary>
@@ -191,25 +238,26 @@ def section(title, lines, width):
 </details>"""
 
 
-def column(proj, langs, orgs, building):
+def column(proj, langs, orgs, building, preview):
     # one cell across the whole table, under the picture and the neofetch box
-    width = 96
+    width = COLUMN_WIDTH
     project_lines = ["<b>~/projects</b>" + proj]
     if orgs:
         project_lines += [""] + orgs
     sections = [
-        section("projects", project_lines, width),
-        section("languages", ["<b>$ top-languages</b>" + langs], width),
+        section("projects", preview.get("projects"), project_lines, width),
+        section("languages", preview.get("languages"), ["<b>$ top-languages</b>" + langs], width),
     ]
     if building:
-        sections.append(section("currently building", [html.escape(building)], width))
+        sections.append(section("currently building", preview.get("currently building"), [html.escape(building)], width))
     body = "\n".join(sections)
+    # two spaces stand in for the arrow of the sections, so the footer lines up with them
+    updated = datetime.now(ZoneInfo(TIMEZONE)).strftime("%d/%m/%Y")
+    footer = "&nbsp;&nbsp;" + rule(f"last updated: {updated}", width, fill_left=True)
     return f"""  <tr>
     <td colspan="2">
 {body}
-<pre>
-{bar("", width + 2)}
-</pre>
+<samp>{footer}</samp>
     </td>
   </tr>
 </table>"""
@@ -220,7 +268,7 @@ def layout_block(config, proj, langs):
     building = config.get("building", "")
     kind = config.get("layout", "grid")
     if kind == "column":
-        return column(proj, langs, orgs, building)
+        return column(proj, langs, orgs, building, previews(config))
     if kind != "grid":
         sys.exit(f'unknown layout "{kind}": use "grid" or "column"')
     return grid(proj, langs, orgs, building)
