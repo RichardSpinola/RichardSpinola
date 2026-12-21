@@ -12,13 +12,26 @@
 <b>|  _ &lt; </b>   from       brazil
 <b>|_| \_\</b>   stack      java, javascript, html, css
 <b>       </b>   tools      git, github
+<b>       </b>   os         fedora kde
 <b>       </b>   ide        jetbrains, visual studio code
 <b>       </b>   motto      learn by building, even when it
 <b>       </b>              breaks ten times first
 <b>       </b>   seeking    first internship in software
-<b>       </b>              development
+<b>       </b>              development or IT
 <b>       </b>   hobbies    game projects, music
 <b>       </b>   contact    <a href="https://www.linkedin.com/in/richard-spinola/">linkedin</a>
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td>
+<pre>
+<b>▸ projects ───────────────────────</b>
+</pre>
+    </td>
+    <td>
+<pre>
+<b>▸ languages ──────────────────────────────────────</b>
 </pre>
     </td>
   </tr>
@@ -31,6 +44,10 @@
 └── ai-assisted/
     ├── <a href="https://github.com/RichardSpinola/kernwood-cores">kernwood-cores</a>
     └── <a href="https://github.com/RichardSpinola/OpenStudyHub">OpenStudyHub</a><!--/P-->
+<b></b>
+<b>~/orgs</b>
+└── <a href="https://github.com/team-yoseware">team-yoseware</a>
+    dev collective + webring
 </pre>
     </td>
     <td valign="top">
@@ -51,7 +68,11 @@ other      <b></b>░░░░░░░░░░░░░░░░░░░░�
     </td>
   </tr>
   <tr>
-    <td colspan="2"><hr></td>
+    <td colspan="2">
+<pre>
+<b>──────────────────────────────────────────────────────────────────────────────────────────</b>
+</pre>
+    </td>
   </tr>
 </table>
 
