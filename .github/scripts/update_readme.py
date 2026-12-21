@@ -21,7 +21,12 @@ BAR_WIDTH = 24
 AI_TOPIC = "ai-assisted"
 GROUPS = ["own", AI_TOPIC]
 DESC_WIDTH = 30
-DESC_LINES = 2  # description lines under each repo; 0 hides them
+DESC_LINES = 1  # description lines under each repo; 0 hides them
+SHORT = {  # short line under a repo; repos not listed use their GitHub description
+    "Faculdade": "ads coursework at ucsal",
+    "kernwood-cores": "language cores for kernwood",
+    "OpenStudyHub": "self-hosted academic hub",
+}
 MAX_REPOS = 5  # newest repos shown per topic group
 TOP_LANGS = 5
 
@@ -85,7 +90,7 @@ def projects():
             last = ri == len(rs) - 1
             url = f"https://github.com/{USER}/{repo['name']}"
             lines.append(f'{pad}{"└── " if last else "├── "}<a href="{url}">{repo["name"]}</a>')
-            desc = textwrap.wrap(repo["description"] or "", DESC_WIDTH) if DESC_LINES else []
+            desc = textwrap.wrap(SHORT.get(repo["name"]) or repo["description"] or "", DESC_WIDTH) if DESC_LINES else []
             if len(desc) > DESC_LINES:
                 desc = desc[:DESC_LINES]
                 desc[-1] = desc[-1][:DESC_WIDTH - 1].rstrip(" ,.") + "…"

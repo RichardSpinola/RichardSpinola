@@ -41,9 +41,12 @@
 <b>~/projects</b><!--P-->
 ├── own/
 │   └── <a href="https://github.com/RichardSpinola/Faculdade">Faculdade</a>
+│       ads coursework at ucsal
 └── ai-assisted/
     ├── <a href="https://github.com/RichardSpinola/kernwood-cores">kernwood-cores</a>
-    └── <a href="https://github.com/RichardSpinola/OpenStudyHub">OpenStudyHub</a><!--/P-->
+    │   language cores for kernwood
+    └── <a href="https://github.com/RichardSpinola/OpenStudyHub">OpenStudyHub</a>
+        self-hosted academic hub<!--/P-->
 <b></b>
 <b>~/orgs</b>
 └── <a href="https://github.com/team-yoseware">team-yoseware</a>
