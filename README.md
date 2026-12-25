@@ -72,7 +72,7 @@ kernwood - a lightweight, modular ide (private for now)
   </tr>
   <tr>
     <td colspan="2">
-<samp>&nbsp;&nbsp;─────────────────────────────────────────────────────────────────────────────── last updated: 24/12/2026</samp>
+<samp>&nbsp;&nbsp;─────────────────────────────────────────────────────────────────────────────── last updated: 25/12/2026</samp>
     </td>
   </tr>
 </table>
